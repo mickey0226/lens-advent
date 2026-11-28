@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>視覚若手の会LENSの立ち上げ</title>
+<meta name="description" content="LENS×cvpaper.challenge アドベントカレンダー 12月1日の記事．視覚若手の会LENSの紹介と設立のきっかけ，これからについて．">
+<meta property="og:title" content="視覚若手の会LENSの立ち上げ">
+<meta property="og:description" content="LENS×cvpaper.challenge アドベントカレンダー 12月1日の記事．視覚若手の会LENSの紹介と設立のきっかけ，これからについて．">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a friendly first-person advent-calendar essay, airy and calm
+   IDEA an optics bench: light passes through a lens and splits into the colours that mark each chapter
+   PICTURE the author's portrait on a spectrum-coloured offset plate under the title
+   COLOUR white ground, ink #1d2433, lens blue #3554d1 leading, aqua / amber / coral as chapter hues
+   TYPE Meiryo for everything (Hiragino / Noto Sans JP fallback), contrast by weight
+   LAYOUT sticky contents rail on the left + one reading column; under 900px the rail becomes a drawer */
+:root{color-scheme:light;--bg:#fff;--ink:#1d2433;--sub:#5d6677;--line:#e7eaf1;--soft:#f5f7fb;--c:#3554d1;--font:Meiryo,"メイリオ","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:28px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.95 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.k1{--c:#3554d1}
+.k2{--c:#0e98b0}
+.k3{--c:#cf8a06}
+.k4{--c:#e2553d}
+.k5{--c:#3554d1}
+.wrap{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:100vh}
+#bar{position:fixed;top:0;left:288px;right:0;height:3px;z-index:20;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#3554d1,#0e98b0,#cf8a06,#e2553d)}
+
+/* sidebar */
+.side{position:sticky;top:0;height:100vh;height:100dvh;overflow:auto;background:#fbfcfe;border-right:1px solid var(--line);padding:26px 16px 22px 18px;display:flex;flex-direction:column;gap:20px;overscroll-behavior:contain}
+.brand{display:flex;gap:12px;align-items:center;padding:0 4px}
+.mark{flex:none;width:34px;height:34px;border-radius:50%;background:conic-gradient(#3554d1,#0e98b0,#cf8a06,#e2553d,#3554d1);-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px);mask:radial-gradient(circle,transparent 9px,#000 10px);animation:spin 14s linear infinite}
+.brand b{display:block;font-size:15px;line-height:1.4}
+.brand small{display:block;color:var(--sub);font-size:12.5px;line-height:1.5}
+.meter{display:flex;align-items:center;gap:10px;padding:0 4px;font-size:13px;color:var(--sub)}
+.meter i{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i span{display:block;height:100%;width:0;background:var(--ink);border-radius:4px;transition:width .2s}
+.meter b{font-variant-numeric:tabular-nums;color:var(--ink);min-width:3.2em;text-align:right}
+.navhead{font-size:13px;font-weight:700;color:var(--sub);padding:0 4px;margin-bottom:-12px}
+#toc{position:relative;flex:1}
+#toc::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:1.5px;background:var(--line)}
+#ind{position:absolute;left:4px;top:0;width:14px;height:14px;border-radius:50%;border:3px solid var(--c);background:#fff;z-index:1;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s}
+#toc ul{list-style:none;margin:0;padding:0}
+#toc a{position:relative;display:block;flex:1;padding:6px 8px 6px 30px;border-radius:8px;color:var(--sub);text-decoration:none;font-size:13.5px;line-height:1.5;transition:background .2s,color .2s}
+#toc a:hover{background:color-mix(in srgb,var(--c) 8%,transparent);color:var(--ink)}
+#toc a:focus-visible,button:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+#toc a.on{color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);font-weight:700}
+.t1{margin-top:6px}
+.t1>.row{display:flex;align-items:center}
+.t1>.row>a{color:var(--ink);font-weight:700;font-size:14.5px}
+.t1>.row>a::before{content:"";position:absolute;left:7px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--c)}
+.t1>.row>a.par{color:var(--c)}
+.t2>a{padding-left:42px}
+.t3>a{padding-left:56px;font-size:13px}
+.subw{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.subw>ul{overflow:hidden;min-height:0}
+.t1.shut>.subw{grid-template-rows:0fr}
+.tt{flex:none;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--sub);cursor:pointer;display:grid;place-items:center}
+.tt:hover{background:var(--soft);color:var(--ink)}
+.tt::before,.tg::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s}
+.t1.shut .tt::before{transform:rotate(-45deg)}
+.sidefoot{display:flex;gap:8px}
+.sidefoot button{flex:1;height:40px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 13px var(--font);cursor:pointer;transition:background .2s,border-color .2s}
+.sidefoot button:hover{border-color:var(--ink)}
+
+/* main column */
+main{padding:0 max(5vw,20px) 64px}
+.col{max-width:760px;margin:0 auto}
+.hero{padding-top:58px}
+.title{font-size:clamp(28px,4.2vw,42px);line-height:1.35;letter-spacing:.01em;margin:0 0 10px;text-wrap:balance}
+.me{display:flex;align-items:flex-end;gap:28px;margin:26px 0 0}
+.portrait{position:relative;isolation:isolate;flex:none;margin:0 12px 12px 0;width:clamp(150px,24vw,224px)}
+.portrait::before{content:"";position:absolute;inset:12px -12px -12px 12px;z-index:-1;border-radius:24px;background:linear-gradient(135deg,#3554d1,#0e98b0 40%,#cf8a06 72%,#e2553d)}
+.portrait img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+.byline{display:flex;flex-direction:column;gap:2px;color:var(--sub);font-size:14px;margin:0 0 14px}
+.byline b{color:var(--ink);font-size:20px;line-height:1.5}
+.pic.narrow{width:48%;margin-inline:auto}
+
+/* article */
+.s1{margin-top:68px}
+.s1>.h{display:flex;align-items:center;gap:12px;font-size:clamp(23px,2.7vw,28px);line-height:1.4;margin:0 0 20px;padding-bottom:14px;background:linear-gradient(var(--c),var(--c)) left bottom/64px 2px no-repeat,linear-gradient(var(--line),var(--line)) left bottom/100% 1px no-repeat}
+.s2>.h{display:flex;align-items:center;gap:10px;font-size:21px;line-height:1.45;margin:46px 0 14px}
+.tg{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);transition:background .2s}
+.tg::after{content:"";position:absolute;inset:-5px}
+.tg:hover{background:color-mix(in srgb,var(--c) 20%,#fff)}
+.s2 .tg{width:28px;height:28px;background:#fff;border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff)}
+.s2 .tg::before{width:6px;height:6px}
+.closed>.h>.tg::before{transform:translateX(-1px) rotate(-45deg)}
+.bd{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.in{overflow:clip;min-height:0;transition:opacity .3s,visibility 0s}
+.closed>.bd{grid-template-rows:0fr}
+.closed>.bd>.in{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .45s}
+h4{position:relative;font-size:17.5px;line-height:1.5;margin:38px 0 12px;padding-left:18px}
+h4::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;border:2.5px solid var(--c)}
+p{margin:0 0 1.15em}
+.quote{position:relative;margin:4px 0 14px;padding:20px 24px 20px 58px;border-radius:14px;background:color-mix(in srgb,var(--c) 7%,#fff);font-size:17.5px;font-weight:700;line-height:1.8}
+.quote::before{content:"";position:absolute;left:22px;top:26px;width:14px;height:14px;border-radius:50%;border:4px solid var(--c)}
+mark{color:inherit;font-weight:700;padding:0 .08em;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 28%,transparent) 0) no-repeat 0 0/100% 100%}
+.pic{margin:24px 0 28px;border-radius:12px;overflow:hidden;background:var(--soft);box-shadow:0 0 0 1px var(--line),0 14px 28px -22px rgba(29,36,51,.45);cursor:zoom-in}
+.pic img{display:block;width:100%;height:auto}
+.pic.miss{cursor:default;aspect-ratio:16/9;display:grid;place-items:center;box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--c) 38%,#fff);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 6%,#fff) 0 12px,#fff 12px 24px)}
+.pic.miss img{display:none}
+.pic.miss::after{content:"画像 " attr(data-n);color:var(--c);background:#fff;font-weight:700;font-size:14px;padding:6px 16px;border-radius:99px;box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 25%,#fff)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 28px}
+.cols .pic{margin:0}
+.foot{margin-top:84px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center;color:var(--sub);font-size:14px}
+.foot a{color:var(--ink)}
+.foot button{height:40px;padding:0 18px;border-radius:20px;border:1px solid var(--line);background:#fff;font:700 13px var(--font);color:var(--ink);cursor:pointer}
+
+/* drawer, lightbox */
+.fab{display:none;position:fixed;left:16px;bottom:16px;z-index:25;height:48px;max-width:calc(100vw - 32px);padding:0 18px 0 14px;border:0;border-radius:24px;background:var(--ink);color:#fff;align-items:center;gap:10px;font:700 14px var(--font);cursor:pointer;box-shadow:0 10px 24px -10px rgba(29,36,51,.6)}
+.fab i{flex:none;width:14px;height:14px;border-radius:50%;border:3px solid var(--c);background:#fff;transition:border-color .3s}
+.fab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400;opacity:.8}
+#scrim{position:fixed;inset:0;z-index:29;background:rgba(20,24,33,.32);opacity:0;pointer-events:none;transition:opacity .3s}
+#lb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:4vmin;background:rgba(255,255,255,.94);opacity:0;transition:opacity .25s;cursor:zoom-out}
+#lb[hidden]{display:none}
+#lb.on{opacity:1}
+#lb img{max-width:100%;max-height:92vh;border-radius:10px;box-shadow:0 24px 60px -24px rgba(29,36,51,.45);transform:scale(.94);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#lb.on img{transform:none}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes sweep{from{background-size:0% 100%}to{background-size:100% 100%}}
+@keyframes popin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.hero>*{animation:popin .8s cubic-bezier(.2,.8,.2,1) both}
+.hero>:nth-child(2){animation-delay:.08s}
+.hero>:nth-child(3){animation-delay:.16s}
+}
+@supports (animation-timeline:view()){
+@media (prefers-reduced-motion:no-preference){
+.in>p,.in>.quote{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.in>.pic,.in>.cols{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+mark{animation:sweep linear both;animation-timeline:view();animation-range:entry 100% cover 45%}
+}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:900px){
+.wrap{grid-template-columns:minmax(0,1fr)}
+#bar{left:0}
+.side{position:fixed;left:0;top:0;bottom:0;width:min(86vw,320px);z-index:30;transform:translateX(-104%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 40px -10px rgba(29,36,51,.35)}
+body.drawer .side{transform:none}
+body.drawer #scrim{opacity:1;pointer-events:auto}
+.fab{display:flex}
+.hero{padding-top:36px}
+}
+@media (max-width:600px){
+html{scroll-padding-top:16px}
+.me{gap:18px}
+.portrait{width:132px}
+.pic.narrow{width:72%}
+.s1{margin-top:52px}
+.quote{padding:18px 18px 18px 50px;font-size:16.5px}
+.quote::before{left:18px}
+main{padding-bottom:96px}
+}
+@media (max-width:480px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+<aside class="side" id="side" aria-label="目次">
+  <div class="brand"><span class="mark"></span><div><b>視覚若手の会LENS</b><small>LENS×cvpaper.challenge アドベントカレンダー 12月1日</small></div></div>
+  <div class="meter"><span>読了</span><i><span id="meterFill"></span></i><b id="pct">0%</b></div>
+  <div class="navhead">目次</div>
+  <nav id="toc"></nav>
+  <div class="sidefoot"><button id="allBtn" type="button">すべて閉じる</button><button id="topBtn" type="button">先頭へ</button></div>
+</aside>
+
+<main>
+<div class="col">
+<header class="hero" id="top">
+  <h1 class="title">視覚若手の会LENSの立ち上げ</h1>
+  <div class="me">
+    <figure class="portrait"><img src="img/01.jpg" width="385" height="365" alt="小島瑞貴の写真"></figure>
+    <p class="byline"><b>小島瑞貴</b><span>東京科学大学 博士1年</span></p>
+  </div>
+</header>
+
+<article id="art">
+
+<section class="s1 k1">
+<h2 class="h" id="intro"><button class="tg" type="button" aria-expanded="true" aria-label="自己紹介を開閉"></button><span>自己紹介</span></h2>
+<div class="bd"><div class="in">
+<p>東京科学大学の博士1年の小島瑞貴と言います．（恐らく）はじめまして！</p>
+<p>LENS×cvpaper.challengeのアドベントカレンダーの初日でやらかさないか心配しています．</p>
+<p>現在，川上玲先生の研究室に所属しています．研究開始当時は，空間の光の流れと密度場をニューラルネットワークで表現する放射輝度場という対象を研究していましたが，最近3DGSとかVGGTの進展により下火になってしまっているのがとても悲しいです．最近は，映像生成とか，基盤モデル周りのレッドオーシャンめな研究ばかりをやっています．</p>
+<p>自分の趣味は，温泉を巡ったり，美味しいものを食べたり，と至って平凡なものです．</p>
+<p>最近，コンピュータービジョンの若手の会である視覚若手の会LENSを立ち上げました．アドベントカレンダーの12月1日とかいう大切な日をなんか担うことになりましたが，せっかくの機会なので色々と語っていきたいなあと思います．よろしくお願いします！</p>
+</div></div>
+</section>
+
+<section class="s1 k2">
+<h2 class="h" id="about"><button class="tg" type="button" aria-expanded="true" aria-label="視覚若手の会LENSとはを開閉"></button><span>視覚若手の会LENSとは</span></h2>
+<div class="bd"><div class="in">
+<p>まずは，ご存じない方も多いかなと思いかもなので，視覚若手の会LENSについて説明させてください！</p>
+<figure class="pic" data-n="2"><img src="img/02.jpg" width="1289" height="533" alt="視覚若手の会LENSの紹介画像" decoding="async"></figure>
+
+<section class="s2">
+<h3 class="h" id="purpose"><button class="tg" type="button" aria-expanded="true" aria-label="目的を開閉"></button><span>目的</span></h3>
+<div class="bd"><div class="in">
+<p class="quote">「コンピュータービジョンおよび関連分野に携わる中高生から社会人までの若手が、所属や年齢を越えて繋がるコミュニティ。」</p>
+<p>をミッションとして掲げています．誰でも参加して議論できる優しいコミュニティを作りたかったというのが目的です．</p>
+</div></div>
+</section>
+
+<section class="s2">
+<h3 class="h" id="now"><button class="tg" type="button" aria-expanded="true" aria-label="現在何をしているかを開閉"></button><span>現在何をしているか（企画など）</span></h3>
+<div class="bd"><div class="in">
+<h4 id="server">オンラインサーバの運営</h4>
+<figure class="pic" data-n="3"><img src="img/03.jpg" width="621" height="225" alt="オンラインサーバの画像" decoding="async"></figure>
+<p>視覚若手の会LENSでは，Discordを用意して交流できるようにしています．8月に立ち上げたばかりなのに，<mark>わずか3か月で590名</mark>まで参加者が一気に増えてくれて，出だしとしては非常に順調かなあと思っています．好きな論文を紹介できたり，雑談をしたり，仲間探しをできたり，困ったときに相談できたりする目的です．コンピュータービジョンの研究をする人たちが，喜怒哀楽を一緒に共有でき，助けあえるようなプラットフォームを提供できたらいいな，と切に願っています．</p>
+
+<h4 id="meetup">【初回企画】オンライン交流会</h4>
+<figure class="pic" data-n="4"><img src="img/04.jpg" width="1256" height="1016" alt="オンライン交流会の画像" decoding="async"></figure>
+<p>視覚若手の会LENSの初回イベントは，SB Intuitionsの鈴木哲平さんを招いて，オンライン交流会を開催しました．一番最初のイベントということで，参加してくれる人がいるか自分としては非常に不安はあったものの，いざ蓋を開けてみると，なんと<mark>約40名</mark>もの参加者が集まってくれました．運営側からも参加者側からも開催後には非常に好意的なフィードバックを多数言っていただけて，今後運営していく上での励みになりました．</p>
+
+<h4 id="study">週イチLENS勉強会</h4>
+<figure class="pic" data-n="5"><img src="img/05.jpg" width="1356" height="633" alt="週イチLENS勉強会の画像" decoding="async"></figure>
+<p>週一回，視覚若手の会LENSでは，30分ほどの勉強会を開催しています．</p>
+<p>開催の経緯としては，Discordサーバーだけでは，LENSの継続が少し不安な部分があったという理由もあったりします．週一で企画を行えれば，イベントが定期的に開催されることになり，LENSの参加者の心に当団体がきっと残ってくれるのではないか，という意図です．結果としてはこれも大成功だったかなと思います．これを維持するために，毎週，運営が一人，担当として割り当てられることになり，発表者を確保してくださっているので，運営の方々への感謝は忘れてはいけないなと思っています．また，毎回の勉強会の内容も非常に面白く，自分も参加者の一人として勉強をさせてもらっています．特に記憶に残っているのは，当時Xでバズっていた，Weight-Space ProgrammingのMITの主著の院生の方を運営メンバーである井出君が勉強会に招待してくれました．驚くことに，これの勉強会だけで参加者が<mark>100名以上</mark>も増えてくれました．バズりの力はすごいですね．</p>
+
+<h4 id="cvmap">全国CVマップ</h4>
+<figure class="pic" data-n="6"><img src="img/06.jpg" width="855" height="799" alt="全国CVマップの画像" decoding="async"></figure>
+<p>全国CVマップは，運営に参加してくれている九州大学の竹崎さん発案の企画です．11月が初回で，第一回は東大の山崎先生にお願いをしました（山崎先生，快諾してくださり大変ありがとうございます）．頂いた情報などは，Youtubeなどを通して一般に還元していく予定です．</p>
+<p>この企画の目的としては，研究室に配属されていない学部生や，大学院で研究室を変更しようとしている大学院生，コンピュータビジョンを研究しようとしている他分野の学生にとって，有益な情報を提供することです．特に，意識していることとして，インターネットに転がっている一般的な情報ではなく，先生の人柄だったり，研究への熱意だったり，その先生ならではの人柄や魅力が見える情報を発信していきたいなと願っています！</p>
+</div></div>
+</section>
+</div></div>
+</section>
+
+<section class="s1 k3">
+<h2 class="h" id="origin"><button class="tg" type="button" aria-expanded="true" aria-label="LENS設立のきっかけを開閉"></button><span>LENS設立のきっかけ</span></h2>
+<div class="bd"><div class="in">
+<p>8月に設立された視覚若手の会LENSですが，立ち上げた経緯として様々な要因が重なっています．</p>
+<p>せっかくなので，ここまで読んでくれた方は，暇つぶし程度に最後まで見ていってくれたらなあと思います！</p>
+
+<section class="s2">
+<h3 class="h" id="situation"><button class="tg" type="button" aria-expanded="true" aria-label="当時の自分の状況を開閉"></button><span>当時の自分の状況</span></h3>
+<div class="bd"><div class="in">
+<figure class="pic" data-n="7"><img src="img/07.jpg" width="1600" height="643" alt="当時の自分の状況の画像" decoding="async"></figure>
+<p>まずは当時の自分について，お話させて下さい．科学大の川上研(Open-vision lab)は，本当にできたてほやほやの研究室です．自分が2代目で，当時は博士学生はいませんでした．そのため研究という意味では，正直かなり大変な部分がありました．まずは，condaを入れることができずに2週間詰まりました，論文はある程度読めましたが，コードがエラーを吐いて動かずに1か月研究が止まりました．国際会議に初めて出した論文は当然のようにrejectを食らいました．当時は誰に相談したらいいか全くわからなかったです．同時に，これまではいつも誰かが助けてサポートしてくれていたのだなあと気づきました．なので，視覚若手の会LENSでは，いわゆるビッグラボの学生だけではなく，地方大学の唯一の博士学生，みたいな<mark>当時の自分のように孤独感を感じる学生にとって有益な場を構築したい！</mark>という思想が根底にあります．</p>
+</div></div>
+</section>
+
+<section class="s2">
+<h3 class="h" id="barq"><button class="tg" type="button" aria-expanded="true" aria-label="学術バーQという場を開閉"></button><span>学術バーQという場</span></h3>
+<div class="bd"><div class="in">
+<figure class="pic narrow" data-n="8"><img src="img/08.jpg" width="719" height="777" alt="学術バーQの画像" decoding="async"></figure>
+<p>周りに博士課程に進学する人が本当に誰もおらず，あまりにも孤独すぎて運営に参加したのが学術バーQです．軽く説明すると，院生が交流できる営業日だったり，また月に20日程度色々な分野の研究者を呼んで講演（イベント）をしたりしています．我々の分野だと，博士課程に進学する人は比較的多めかなあと思いますが，人文系だと全くその通りではありません．キャリアの不安などを背負って，人生をかけて博士進学をすることになります．学術バーQは，そのような院生に対して，物理的に対面で会える場を提供できる唯一無二の貴重な環境だと自分は考えています．自分は，その思想に感銘を受けて，（行ったこともないのに）スタッフとして応募して，なんか採用されました．そして，出勤当日に店舗の鍵をうっかり持ち帰ってしまいその次の日は最初営業できませんでした．視覚若手の会LENSにおいても，イベント企画にこの経験が生きているなと思います．また，単純に他の分野の人の話を聞くのは楽しいです．そして，視覚若手の会の設立に対して深くつながってきます．</p>
+<figure class="pic" data-n="9"><img src="img/09.jpg" width="1181" height="929" alt="学術バーQでの様子の画像" decoding="async"></figure>
+</div></div>
+</section>
+
+<section class="s2">
+<h3 class="h" id="trigger"><button class="tg" type="button" aria-expanded="true" aria-label="LENS設立のきっかけの話を開閉"></button><span>LENS設立のきっかけの話</span></h3>
+<div class="bd"><div class="in">
+<p>いつだか少し忘れましたが，ASPIREの枠組みでオックスフォード大学でワークショップが開催されました．面白そうだったのでそれに参加させてもらいました．下図は（片岡さんが目を閉じていてとても申し訳ないですが）当時の写真です．ワークショップでは，Oxford VGGの学生から最先端の研究内容を聞けましたし，飲み会でも彼らから色々な話を教えてもらえて楽しかったです．あんなにすごい論文を出しまくる彼らもきちんと人間なんだと安心しました．それとは別に，一週間ほどのイギリスの滞在なので，せっかくなので科学大メンバーの研究について片岡さんに紹介しよう，という話がありました．その中で，片岡さんから，LENS設立のきっかけとなる<mark>「cvpaper.challengeに変わるようなコミュニティが必要だ」</mark>という話がありました．自分自身，前述のように，院生同士が繋がれる場を心の底から望んでいたため，「是非あったらいいですね！！」と激しく賛同した記憶があります．ですが，まさか，自分が立ち上げる未来が訪れることになるとは想像もしていませんでした．また，恐らく片岡さんが話していたものより緩いコミュニティになってしまいましたかね…?</p>
+<figure class="pic" data-n="10"><img src="img/10.jpg" width="1081" height="1109" alt="オックスフォードでのワークショップの写真" decoding="async"></figure>
+</div></div>
+</section>
+
+<section class="s2">
+<h3 class="h" id="members"><button class="tg" type="button" aria-expanded="true" aria-label="LENS設立・運営メンバーとの出会いを開閉"></button><span>LENS設立・運営メンバーとの出会い</span></h3>
+<div class="bd"><div class="in">
+<p>LENS設立の話とはちょっとだけ離れ，上記のOxford WSをきっかけに，片岡さんも参加されている研究グループに招待してもらえることになりました．同い年くらいの修士学生や博士学生（や，信じられないほど優秀な高校生たち！）と一緒に研究したり交流するのは，当時の自分にとっては本当に念願だったので，楽しくて楽しくて仕方がなかったです．毎回，目を輝かせながら質問しまくっていた記憶があります． また，それと同時に，今まで実感することのなかった，一般の院生と自分の実力差を痛感することにもなりました．まあ，とはいえ，自分は，これまでも優秀な人を見て頑張ろうと思えるタイプの人間だったので何も問題はなく（？），非常に励みとしての機能を果たし，研究をこれまで以上に頑張れるようになりました．またまた，その研究グループに一緒にいる，竹崎さん（九大D3; 左）と坂井さん(福井大D1: 右)とは，今では一緒に共著として論文を書かせてもらったり，自分の研究を共著として一緒に進めていただいてています．ありがたい限りですね．</p>
+<div class="cols">
+<figure class="pic" data-n="11"><img src="img/11.jpg" width="339" height="337" alt="竹崎さんの写真" decoding="async"></figure>
+<figure class="pic" data-n="12"><img src="img/12.jpg" width="341" height="344" alt="坂井さんの写真" decoding="async"></figure>
+</div>
+<p>さてさて，LENS立ち上げの話に戻ると，そのミーティングの中で，若手の会を作りたいよね！という話が再び（というか何回も)話題に挙がることになりました．片岡さんだったり，他のメンバーも立ち上げに協力してくれるとの心強いお言葉があったので，せっかくならやってみよう！と一念発起することにしました．そこからは，片っ端から運営に関わってくれそうな人に声をかけて，ホームページを作成し，ディスコードサーバーと関連チャンネルを作成していきました．MIRUまでは1か月ほどしかなかったので正直間に合わせるのは諦めていたのですが，なんか間に合いました．人に頼るのが非常に苦手なので，立ち上げまではほとんど一人でこのあたりはやることになりました．当時は，学術バーQでのモバイルオーダーアプリの作成が佳境を迎えていたり，（9月卒業なので）8月の修論発表も控えていたりと，さすがに過労死するのではないかと思いました．おそらくこんなに緩いコミュニティになることは誰も想定していなかったのかもしれませんが，まあ設立したということでまあ多めに見てほしいですね．</p>
+</div></div>
+</section>
+
+<section class="s2">
+<h3 class="h" id="miru"><button class="tg" type="button" aria-expanded="true" aria-label="MIRU2026でのLENSの立ち上げとその直後を開閉"></button><span>MIRU2026でのLENSの立ち上げとその直後</span></h3>
+<div class="bd"><div class="in">
+<p>本当に色々な人の協力を受けて，なんとかMIRUの初日(8月3日)にLENSの立ち上げを間に合わせることができました．実は前日までホームページが作り終えられず，ほぼ徹夜で完成させることになりました（当時はopus5.5はなかったのです）．また，初日は科学大の修論発表日と被ってしまったので，MIRUのslackチャンネルで，竹崎さんに盛り上げをお願いしました．LENSのDisord内で使われている「わいわい」スタンプはこのタイミングで生まれました．MIRU会場に向かう長崎駅からのバスの中で，動向をチェックしていました．MIRU会場に着くころには，口コミでだいぶ広まってくれていて，到着時には周りの方から話しかけていただくことも多かったです．</p>
+<p>また，突然のお願いにも関わらず，MIRU2026の口頭発表会場にて学会告知と同じ枠として告知をさせてもらえることになりました（当時の写真で，竹崎さんが紹介してくれています）．そのおかげで，その日だけでも参加者数は急激に増え，<mark>Discordの参加者数が100名を超えました</mark>．若手の会を応援したい，という先生方の協力のおかげも当然にあります．ただ，今振り返ると，よく実現できたなあと驚きがあります．実は，最初に告知したいとお願いした時は断られてしまっていました．ですが，各方面から要望の声がプログラム委員長に押し寄せていたようで，一転してOKをもらうことができました．粘り勝ちというやつでしょうか．本当の本当に特別枠ですね．</p>
+<figure class="pic" data-n="13"><img src="img/13.jpg" width="954" height="755" alt="MIRU2026の口頭発表会場での告知の写真" decoding="async"></figure>
+</div></div>
+</section>
+</div></div>
+</section>
+
+<section class="s1 k4">
+<h2 class="h" id="future"><button class="tg" type="button" aria-expanded="true" aria-label="LENSのこれからとか未来のこととかを開閉"></button><span>LENSのこれからとか未来のこととか</span></h2>
+<div class="bd"><div class="in">
+<p>実は視覚若手の会LENSは設立から4か月しか経っていない出来立てほやほやの団体です．</p>
+<p>今後も続いていってほしいなあと思いますし，今後やりたい企画・方向性を少し書いてみます．</p>
+
+<section class="s2">
+<h3 class="h" id="offline"><button class="tg" type="button" aria-expanded="true" aria-label="対面イベント・学会に併設した若手懇親会を開閉"></button><span>対面イベント・学会(MIRUなど)に併設した若手懇親会</span></h3>
+<div class="bd"><div class="in">
+<p>これまで月一回のイベント，週一回のイベントと色々企画をしてきましたが，まだ対面のイベントができていないのがすごく気になるところです．オンラインでの繋がりも大切ではあるのですが，やはり対面のイベントは，仲良くなる上で非常に大切だなとひしひしと感じます．まずはスモールステップとして学会に併設した若手懇親会などをLENS主催で行う予定ですが，いずれは独立してYANSのように，<mark>若手の学会を作れたらいいなあ</mark>と野心を抱いています．（スポンサーしてくれる企業を探しています，是非お声がけを…..）</p>
+</div></div>
+</section>
+
+<section class="s2">
+<h3 class="h" id="phd"><button class="tg" type="button" aria-expanded="true" aria-label="博士学生同士の繋がりの強化を開閉"></button><span>博士学生同士の繋がりの強化</span></h3>
+<div class="bd"><div class="in">
+<p>いざ他の大学の博士学生と一緒に研究すると，皆本当に本当に優秀だなあと感銘を受けることが多いです．一方で，所属機関の違う博士学生同士で連携して，共同研究するのは日本ではまだ一般的ではないように思います．せっかく優秀な博士学生が多いので，指導教員の先生方の承認の必要は大前提ではありますが，もっと気軽に共同研究できるような基盤としての役割をLENSが担っていけたらいいなあと思っています．きっと良い研究がぽこぽこ湧き上がってくるはずです．</p>
+</div></div>
+</section>
+
+<section class="s2">
+<h3 class="h" id="interdisc"><button class="tg" type="button" aria-expanded="true" aria-label="異分野融合の促進を開閉"></button><span>異分野融合の促進</span></h3>
+<div class="bd"><div class="in">
+<p>LENSでは，12月に，人文系を含む他分野の院生との対面の交流会を企画しています．若手の会がこのような異分野融合の役割を担うことで，様々な分野の研究者との接点が生まれ，将来的に分野横断的な研究に繋がるのではないかと期待しています．異分野の若手の会とも今後は積極的にコンタクトを取っていきたいなと考えています．数十年後先を見据えて企画です，そのころまでLENSが継続してくれていたら嬉しい限りですね！．視覚若手の会と団体を持っておくと，一分野を代表して企画ができるのが素晴らしい点ですね．ぜひ積極的にやっていきたい．</p>
+</div></div>
+</section>
+
+<section class="s2">
+<h3 class="h" id="intl"><button class="tg" type="button" aria-expanded="true" aria-label="国際連携を開閉"></button><span>国際連携</span></h3>
+<div class="bd"><div class="in">
+<p>国際連携もLENSでは積極的に推進していきたいです．現在は，国際会議に投稿して採択されないと，海外の研究者との接点が生まれにくい現状があります（＆せっかく国際会議に参加しても，日本人同士で固まってしまうことも多いようです）．例えば，日本で開催される国際会議に併設して交流イベントを開催することで，研究を始めたての学部生や修士学生にも，海外の研究者との交流できるきっかけなどがあると良いのかなと思います．本当にまだ何も考えていませんが，もっとしっかり詳細は考えないといけないですね．オンラインならある程度，国境を越えたコミュニティづくりもできるのかもしれませんね．</p>
+</div></div>
+</section>
+</div></div>
+</section>
+
+<section class="s1 k5">
+<h2 class="h" id="summary"><button class="tg" type="button" aria-expanded="true" aria-label="まとめを開閉"></button><span>まとめ</span></h2>
+<div class="bd"><div class="in">
+<p>長くなってしまいましたが，視覚若手の会LENSについて，設立のきっかけだったり，今後についてを語ってみました．ここまで読んでくれた方，本当に感謝しております！！この記事を読む中で，少しでもLENSに親近感を感じてくれたり，応援したいな，と思ってくれる部分があったら嬉しい限りです．一緒にコンピュータビジョンの盛り上げができたらいいなと願っています！では，またどこかのタイミングで！学会などで見かけたら是非声をかけてくださいね．お待ちしています．</p>
+</div></div>
+</section>
+
+</article>
+
+<footer class="foot">
+  <span>視覚若手の会LENS ／ 小島瑞貴</span>
+  <button id="topBtn2" type="button">ページの先頭へ</button>
+</footer>
+</div>
+</main>
+</div>
+
+<button class="fab" id="tocBtn" type="button" aria-controls="side" aria-expanded="false"><i></i>目次<span id="fabName">自己紹介</span></button>
+<div id="scrim"></div>
+<div id="lb" hidden><img alt=""></div>
+
+<script>
+{
+const art=document.getElementById('art');
+const toc=document.getElementById('toc');
+const side=document.getElementById('side');
+const bar=document.getElementById('bar');
+const pct=document.getElementById('pct');
+const meterFill=document.getElementById('meterFill');
+const fab=document.getElementById('tocBtn');
+const fabName=document.getElementById('fabName');
+const allBtn=document.getElementById('allBtn');
+const lb=document.getElementById('lb');
+const lbImg=lb.querySelector('img');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tops=[...art.querySelectorAll('section.s1')];
+const heads=[...art.querySelectorAll('h2[id],h3[id],h4[id]')];
+const links=new Map();
+let active=null;
+
+/* images: show a framed placeholder until the file exists */
+art.querySelectorAll('figure.pic').forEach(f=>{
+  const img=f.querySelector('img');
+  const miss=()=>f.classList.add('miss');
+  if(img.complete&&img.naturalWidth===0)miss();
+  img.addEventListener('error',miss);
+  img.addEventListener('load',()=>f.classList.remove('miss'));
+});
+
+/* content toggles */
+const setOpen=(sec,open)=>{
+  sec.classList.toggle('closed',!open);
+  const b=sec.querySelector(':scope>.h>.tg');
+  if(b)b.setAttribute('aria-expanded',String(open));
+};
+const syncAll=()=>{
+  const anyOpen=tops.some(s=>!s.classList.contains('closed'));
+  allBtn.textContent=anyOpen?'すべて閉じる':'すべて開く';
+};
+art.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{
+  const s=b.closest('section');
+  setOpen(s,s.classList.contains('closed'));
+  syncAll();
+}));
+allBtn.addEventListener('click',()=>{
+  const anyOpen=tops.some(s=>!s.classList.contains('closed'));
+  tops.forEach(s=>setOpen(s,!anyOpen));
+  if(!anyOpen)art.querySelectorAll('section.s2').forEach(s=>setOpen(s,true));
+  syncAll();
+});
+
+/* build the contents rail */
+const kOf=h=>[...h.closest('section.s1').classList].find(c=>/^k\d$/.test(c))||'';
+const mk=(h,cls)=>{
+  const li=document.createElement('li');li.className=cls;
+  const a=document.createElement('a');a.href='#'+h.id;a.dataset.id=h.id;a.textContent=h.textContent.trim();
+  links.set(h.id,a);return [li,a];
+};
+const root=document.createElement('ul');
+let c1=null,c2=null;
+heads.forEach(h=>{
+  if(h.tagName==='H2'){
+    const [li,a]=mk(h,'t1 '+kOf(h));
+    const row=document.createElement('div');row.className='row';row.append(a);
+    const w=document.createElement('div');w.className='subw';
+    const sub=document.createElement('ul');w.append(sub);
+    li.append(row,w);root.append(li);c1={li,sub};c2=null;
+  }else if(h.tagName==='H3'){
+    const [li,a]=mk(h,'t2');const sub=document.createElement('ul');
+    li.append(a,sub);c1.sub.append(li);c2={sub};
+  }else{
+    const [li,a]=mk(h,'t3');li.append(a);(c2?c2.sub:c1.sub).append(li);
+  }
+});
+const ind=document.createElement('div');ind.id='ind';
+toc.append(ind,root);
+root.querySelectorAll('.t1').forEach(li=>{
+  const w=li.querySelector('.subw');
+  if(!w.querySelector('li')){w.remove();return;}
+  const b=document.createElement('button');
+  b.className='tt';b.type='button';b.setAttribute('aria-expanded','true');
+  b.setAttribute('aria-label',li.querySelector('a').textContent+'の項目を開閉');
+  b.addEventListener('click',()=>{
+    const shut=li.classList.toggle('shut');
+    b.setAttribute('aria-expanded',String(!shut));
+    placeInd();
+  });
+  li.querySelector('.row').append(b);
+});
+
+/* active section, progress, sliding ring */
+const placeInd=()=>{
+  if(!active)return;
+  let a=links.get(active.id);
+  const shut=a.closest('li.shut');
+  if(shut)a=shut.querySelector('.row>a');
+  ind.style.transform='translateY('+(a.offsetTop+a.offsetHeight/2-7)+'px)';
+  ind.style.setProperty('--c',getComputedStyle(a).getPropertyValue('--c').trim());
+};
+const spy=()=>{
+  const doc=document.documentElement;
+  const max=doc.scrollHeight-innerHeight;
+  const p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+  bar.style.transform='scaleX('+p+')';
+  meterFill.style.width=(p*100)+'%';
+  pct.textContent=Math.round(p*100)+'%';
+  const line=innerHeight*0.28;
+  const usable=heads.filter(h=>!h.closest('.closed>.bd'));
+  let cur=usable[0];
+  for(const h of usable){if(h.getBoundingClientRect().top<=line)cur=h;}
+  if(max>0&&scrollY>=max-4)cur=usable[usable.length-1];
+  if(cur&&cur!==active){
+    active=cur;
+    links.forEach(a=>a.classList.remove('on','par'));
+    const a=links.get(cur.id);a.classList.add('on');
+    const ch=cur.closest('section.s1');
+    const chLink=links.get(ch.querySelector(':scope>.h').id);
+    if(chLink!==a)chLink.classList.add('par');
+    fabName.textContent=ch.querySelector(':scope>.h').textContent.trim();
+    fab.style.setProperty('--c',getComputedStyle(ch).getPropertyValue('--c').trim());
+    const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();
+    if(r.top<sr.top+90||r.bottom>sr.bottom-90)side.scrollTop+=r.top-sr.top-sr.height/2;
+  }
+  placeInd();
+};
+let tick=false;
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;spy();});}},{passive:true});
+addEventListener('resize',spy);
+art.addEventListener('transitionend',e=>{if(e.propertyName==='grid-template-rows')spy();});
+toc.addEventListener('transitionend',e=>{if(e.propertyName==='grid-template-rows')placeInd();});
+
+/* jump from the rail: open any folded parents first */
+const closeDrawer=()=>{document.body.classList.remove('drawer');fab.setAttribute('aria-expanded','false');};
+const openTo=el=>{
+  let changed=false,s=el.closest('section');
+  while(s){if(s.classList.contains('closed')){setOpen(s,true);changed=true;}s=s.parentElement.closest('section');}
+  syncAll();return changed;
+};
+toc.addEventListener('click',e=>{
+  const a=e.target.closest('a');if(!a)return;
+  e.preventDefault();
+  const el=document.getElementById(a.dataset.id);
+  const wait=openTo(el);
+  closeDrawer();
+  setTimeout(()=>el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),wait&&!reduce?470:0);
+});
+const toTop=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+document.getElementById('topBtn').addEventListener('click',()=>{closeDrawer();toTop();});
+document.getElementById('topBtn2').addEventListener('click',toTop);
+
+/* drawer (narrow screens) */
+fab.addEventListener('click',()=>{const o=document.body.classList.toggle('drawer');fab.setAttribute('aria-expanded',String(o));});
+document.getElementById('scrim').addEventListener('click',closeDrawer);
+
+/* lightbox */
+const closeLb=()=>{
+  if(lb.hidden)return;
+  lb.classList.remove('on');
+  setTimeout(()=>{lb.hidden=true;lbImg.removeAttribute('src');},reduce?0:260);
+};
+art.addEventListener('click',e=>{
+  const img=e.target.closest('figure.pic:not(.miss) img');if(!img)return;
+  lbImg.src=img.currentSrc||img.src;lbImg.alt=img.alt;lb.hidden=false;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>lb.classList.add('on')));
+});
+lb.addEventListener('click',closeLb);
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();closeDrawer();}});
+
+spy();
+addEventListener('load',spy);
+}
+</script>
+</body>
+</html>
