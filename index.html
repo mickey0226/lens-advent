@@ -99,7 +99,7 @@ h4::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;bo
 p{margin:0 0 1.15em}
 .quote{position:relative;margin:4px 0 14px;padding:20px 24px 20px 58px;border-radius:14px;background:color-mix(in srgb,var(--c) 7%,#fff);font-size:17.5px;font-weight:700;line-height:1.8}
 .quote::before{content:"";position:absolute;left:22px;top:26px;width:14px;height:14px;border-radius:50%;border:4px solid var(--c)}
-mark{color:inherit;font-weight:700;padding:0 .08em;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 28%,transparent) 0) no-repeat 0 0/100% 100%}
+mark{color:inherit;font-weight:700;background:none;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c) 34%,transparent);text-decoration-thickness:.42em;text-underline-offset:-.3em;text-decoration-skip-ink:none}
 .pic{margin:24px 0 28px;border-radius:12px;overflow:hidden;background:var(--soft);box-shadow:0 0 0 1px var(--line),0 14px 28px -22px rgba(29,36,51,.45);cursor:zoom-in}
 .pic img{display:block;width:100%;height:auto}
 .pic.miss{cursor:default;aspect-ratio:16/9;display:grid;place-items:center;box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--c) 38%,#fff);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 6%,#fff) 0 12px,#fff 12px 24px)}
@@ -110,6 +110,54 @@ mark{color:inherit;font-weight:700;padding:0 .08em;background:linear-gradient(tr
 .foot{margin-top:84px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center;color:var(--sub);font-size:14px}
 .foot a{color:var(--ink)}
 .foot button{height:40px;padding:0 18px;border-radius:20px;border:1px solid var(--line);background:#fff;font:700 13px var(--font);color:var(--ink);cursor:pointer}
+
+/* link banners: beside the paragraph on wide screens, a horizontal card under it on narrower ones */
+.has-link{position:relative}
+.lbn{position:relative;display:flex;align-items:center;gap:16px;max-width:560px;margin:4px 0 28px;padding:10px 14px 10px 10px;border-radius:16px;background:#fff;border:1px solid color-mix(in srgb,var(--c) 28%,var(--line));color:var(--ink);text-decoration:none;box-shadow:0 14px 28px -22px color-mix(in srgb,var(--c) 80%,#000);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.lbn:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 20px 32px -20px color-mix(in srgb,var(--c) 85%,#000)}
+.lbn:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.lbn .ill{flex:none;width:102px;aspect-ratio:3/2;border-radius:10px;overflow:hidden;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.lbn .ill svg{display:block;width:100%;height:100%}
+.lbn .tx{flex:1;display:flex;flex-direction:column;line-height:1.5}
+.lbn small{font-size:12px;font-weight:700;color:var(--c)}
+.lbn b{font-size:14.5px;line-height:1.45;margin:1px 0 2px;overflow-wrap:anywhere}
+.lbn em{font-style:normal;font-size:12.5px;color:var(--sub)}
+.lbn .go{flex:none;width:38px;height:38px;border-radius:50%;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 11.5l7-7M6 4.5h5.5V10' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/17px no-repeat;box-shadow:0 0 0 4px #fff;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.lbn:hover .go{transform:translate(2px,-2px)}
+.cta-lead{font-weight:700;margin:28px 0 10px}
+.lbn.cta{max-width:none;gap:20px;padding:12px 18px 12px 12px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 7%,#fff),#fff 65%)}
+.lbn.cta .ill{width:150px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.lbn.cta b{font-size:16.5px}
+.lbn.cta .go{width:44px;height:44px;background-size:19px}
+
+/* a little Christmas: pale snow over the hero, holly, a star on each chapter line, baubles on small headings */
+.hero{position:relative}
+.title,.me{position:relative;z-index:1}
+.snow{position:absolute;inset:0 -20px -10px;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hero>.snow,.hero>.sky{animation:none}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#cfd9f0;opacity:var(--o);animation:fall var(--t) linear var(--d) infinite}
+@keyframes fly{0%{left:-170px}62%,100%{left:100%}}
+@keyframes glide{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes gallop{from{rotate:-14deg}to{rotate:16deg}}
+@keyframes bob{from{translate:0 0}to{translate:0 -1.4px}}
+@keyframes wave{from{rotate:-12deg}to{rotate:14deg}}
+@keyframes run{0%{left:-44px;opacity:0}6%,88%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes fall{to{transform:translate(var(--x),var(--h,520px))}}
+.holly{position:absolute;z-index:2;top:-18px;left:-20px;width:62px;height:46px;transform:rotate(-14deg);filter:drop-shadow(0 3px 4px rgba(29,36,51,.18))}
+.mk{position:relative;flex:none;width:34px;height:34px}
+.mk .mark{display:block}
+.mk .hb{position:absolute;left:6px;bottom:-9px;width:22px;height:16px}
+.s1>.h{position:relative}
+.s1>.h::after{content:"";position:absolute;left:59px;bottom:-4.5px;width:11px;height:11px;background:var(--c);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+h4::after{content:"";position:absolute;left:2.5px;top:calc(.55em - 3px);width:4px;height:3.5px;border-radius:1px 1px 0 0;background:var(--c)}
+.sky{position:absolute;z-index:1;top:2px;left:-20px;right:-20px;height:58px;overflow:hidden;pointer-events:none;color:#a7b0c3}
+.sleigh{position:absolute;top:8px;right:6%;width:150px;height:40px}
+.sleigh svg,.foot-deer svg{display:block;width:100%;height:100%;overflow:visible}
+.foot{position:relative}
+.foot-deer{position:absolute;bottom:100%;left:46%;width:40px;height:32px;margin-bottom:-3px;pointer-events:none;color:#a7b0c3}
+.foot .fl{display:flex;flex-direction:column;gap:2px}
+.xm{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub)}
+.xm svg{width:14px;height:17px;flex:none}
 
 /* drawer, lightbox */
 .fab{display:none;position:fixed;left:16px;bottom:16px;z-index:25;height:48px;max-width:calc(100vw - 32px);padding:0 18px 0 14px;border:0;border-radius:24px;background:var(--ink);color:#fff;align-items:center;gap:10px;font:700 14px var(--font);cursor:pointer;box-shadow:0 10px 24px -10px rgba(29,36,51,.6)}
@@ -124,22 +172,41 @@ mark{color:inherit;font-weight:700;padding:0 .08em;background:linear-gradient(tr
 
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-@keyframes sweep{from{background-size:0% 100%}to{background-size:100% 100%}}
+@keyframes ink{from{text-decoration-color:transparent}}
 @keyframes popin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes slidein{from{opacity:0;translate:44px 0}to{opacity:1;translate:0 0}}
 @media (prefers-reduced-motion:no-preference){
 html{scroll-behavior:smooth}
+.sleigh{animation:fly 34s linear -3s infinite}
+.sleigh>svg{animation:glide 5s ease-in-out infinite}
+.lf,.lb{transform-box:fill-box;animation:gallop .42s ease-in-out infinite alternate}
+.lf{transform-origin:0 0}
+.lb{transform-origin:100% 0;animation-direction:alternate-reverse}
+.bob{animation:bob .42s ease-in-out infinite alternate}
+.d2 .lf,.d2 .lb,.bob.d2{animation-delay:-.21s}
+.arm{transform-box:fill-box;transform-origin:0 100%;animation:wave 1.3s ease-in-out infinite alternate}
+.foot-deer{animation:run 18s linear infinite}
 .hero>*{animation:popin .8s cubic-bezier(.2,.8,.2,1) both}
 .hero>:nth-child(2){animation-delay:.08s}
 .hero>:nth-child(3){animation-delay:.16s}
 }
 @supports (animation-timeline:view()){
 @media (prefers-reduced-motion:no-preference){
-.in>p,.in>.quote{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.in>p,.in>.quote,.has-link>p{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.lbn{animation:slidein linear both;animation-timeline:view();animation-range:entry 10% entry 80%}
 .in>.pic,.in>.cols{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
-mark{animation:sweep linear both;animation-timeline:view();animation-range:entry 100% cover 45%}
+mark{animation:ink linear both;animation-timeline:view();animation-range:entry 100% cover 40%}
 }
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (min-width:1360px){
+.col{max-width:1028px;padding-right:268px}
+.in{overflow:visible clip}
+.has-link>.lbn{position:absolute;top:4px;left:calc(100% + 36px);width:232px;margin:0;flex-direction:column;align-items:stretch;gap:10px;padding:10px 10px 14px}
+.has-link>.lbn .ill{width:100%}
+.has-link>.lbn .tx{padding:0 4px}
+.has-link>.lbn .go{position:absolute;top:18px;right:18px;width:34px;height:34px;background-size:15px}
+}
 @media (max-width:900px){
 .wrap{grid-template-columns:minmax(0,1fr)}
 #bar{left:0}
@@ -151,6 +218,8 @@ body.drawer #scrim{opacity:1;pointer-events:auto}
 }
 @media (max-width:600px){
 html{scroll-padding-top:16px}
+.sky{top:-4px}
+.sleigh{width:112px;height:30px}
 .me{gap:18px}
 .portrait{width:132px}
 .pic.narrow{width:72%}
@@ -159,14 +228,80 @@ html{scroll-padding-top:16px}
 .quote::before{left:18px}
 main{padding-bottom:96px}
 }
+@media (max-width:600px){
+.lbn{gap:12px;padding:8px 10px 8px 8px}
+.lbn .ill{width:78px}
+.lbn b{font-size:14px}
+.lbn .go{width:32px;height:32px;background-size:14px}
+.lbn.cta{gap:12px;padding:8px 10px 8px 8px}
+.lbn.cta .ill{width:78px}
+.lbn.cta b{font-size:14px}
+.lbn.cta .go{width:32px;height:32px;background-size:14px}
+}
 @media (max-width:480px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="holly" viewBox="0 0 60 44">
+    <g transform="translate(30 27) rotate(205)"><path d="M0 0Q4-3 6-7Q8-4 11-6Q13-3 16-7Q18-3 21-6Q23-3 28 0Q23 3 21 6Q18 3 16 7Q13 3 11 6Q8 4 6 7Q4 3 0 0Z" fill="#2e7d5b"/><path d="M2 0H24" stroke="#1f5c42" stroke-width="1" stroke-linecap="round"/></g>
+    <g transform="translate(30 27) rotate(-28)"><path d="M0 0Q4-3 6-7Q8-4 11-6Q13-3 16-7Q18-3 21-6Q23-3 28 0Q23 3 21 6Q18 3 16 7Q13 3 11 6Q8 4 6 7Q4 3 0 0Z" fill="#3f9a72"/><path d="M2 0H24" stroke="#2a7353" stroke-width="1" stroke-linecap="round"/></g>
+    <circle cx="27" cy="29" r="3.6" fill="#e2553d"/><circle cx="34" cy="30" r="3.6" fill="#d24a33"/><circle cx="31" cy="23.5" r="3.6" fill="#e2553d"/>
+    <circle cx="26" cy="28" r="1" fill="#fff" opacity=".7"/><circle cx="30" cy="22.5" r="1" fill="#fff" opacity=".7"/>
+  </symbol>
+  <symbol id="ill-cal" viewBox="0 0 120 80">
+    <path d="M24 18v12M18.80 21.0l10.39 6M18.80 27.0l10.39 -6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+    <path d="M97 51.5v9.0M93.10 53.75l7.79 4.5M93.10 58.25l7.79 -4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+    <circle cx="100" cy="40" r="3" fill="currentColor" opacity=".25"/>
+    <circle cx="22" cy="58" r="2.5" fill="currentColor" opacity=".25"/>
+    <rect x="37" y="15" width="46" height="52" rx="8" fill="#fff" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M37 30V23a8 8 0 0 1 8-8h30a8 8 0 0 1 8 8v7z" fill="currentColor"/>
+    <rect x="47" y="9" width="5" height="12" rx="2.5" fill="#1d2433"/>
+    <rect x="68" y="9" width="5" height="12" rx="2.5" fill="#1d2433"/>
+    <text x="60" y="58" text-anchor="middle" font-size="25" font-weight="700" fill="currentColor">1</text>
+    <use href="#holly" x="66" y="52" width="24" height="18"/>
+  </symbol>
+  <symbol id="ill-spire" viewBox="0 0 120 80">
+    <circle cx="22" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".55"/>
+    <line x1="12" y1="67" x2="108" y2="67" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".35"/>
+    <path d="M24 67V47l13-10 13 10v20z" fill="#fff" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M70 67V45l14-11 14 11v22z" fill="#fff" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M33 67v-9a4 4 0 0 1 8 0v9zM80 67v-9a4 4 0 0 1 8 0v9z" fill="currentColor" opacity=".3"/>
+    <path d="M50 67V35h20v32z" fill="#fff" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M48 36L60 9l12 27z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="60.0,1.5 61.2,4.8 64.8,5.0 62.0,7.1 62.9,10.5 60.0,8.6 57.1,10.5 58.0,7.1 55.2,5.0 58.8,4.8" fill="currentColor"/>
+    <path d="M102 36.5v7.0M98.97 38.25l6.06 3.5M98.97 41.75l6.06 -3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+    <path d="M12 42.5v7.0M8.97 44.25l6.06 3.5M8.97 47.75l6.06 -3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+    <path d="M55 67V52a5 5 0 0 1 10 0v15z" fill="currentColor" opacity=".35"/>
+  </symbol>
+  <symbol id="ill-mail" viewBox="0 0 120 80">
+    <path d="M22 17v10M17.67 19.5l8.66 5M17.67 24.5l8.66 -5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+    <path d="M98 56v8M94.54 58.0l6.93 4M94.54 62.0l6.93 -4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+    <rect x="34" y="20" width="52" height="38" rx="6" fill="#fff" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M36 23l24 18 24-18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 55l17-13M84 55L67 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+    <use href="#holly" x="70" y="46" width="24" height="18"/>
+  </symbol>
+  <symbol id="ill-lens" viewBox="0 0 120 80">
+    <line x1="8" y1="40" x2="34" y2="40" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
+    <path d="M18 15.5v9.0M14.10 17.75l7.79 4.5M14.10 22.25l7.79 -4.5" fill="none" stroke="#3554d1" stroke-width="1.6" stroke-linecap="round" opacity=".35"/>
+    <path d="M26 57.5v7.0M22.97 59.25l6.06 3.5M22.97 62.75l6.06 -3.5" fill="none" stroke="#0e98b0" stroke-width="1.6" stroke-linecap="round" opacity=".35"/>
+    <path d="M78 40L111 20" stroke="#3554d1" stroke-width="3" stroke-linecap="round"/>
+    <path d="M78 40L112 33" stroke="#0e98b0" stroke-width="3" stroke-linecap="round"/>
+    <path d="M78 40L112 47" stroke="#cf8a06" stroke-width="3" stroke-linecap="round"/>
+    <path d="M78 40L111 60" stroke="#e2553d" stroke-width="3" stroke-linecap="round"/>
+    <g fill="none" stroke-width="9" transform="rotate(-90 56 40)">
+      <circle cx="56" cy="40" r="18" stroke="#3554d1" stroke-dasharray="28.27 84.82"/>
+      <circle cx="56" cy="40" r="18" stroke="#0e98b0" stroke-dasharray="28.27 84.82" stroke-dashoffset="-28.27"/>
+      <circle cx="56" cy="40" r="18" stroke="#cf8a06" stroke-dasharray="28.27 84.82" stroke-dashoffset="-56.55"/>
+      <circle cx="56" cy="40" r="18" stroke="#e2553d" stroke-dasharray="28.27 84.82" stroke-dashoffset="-84.82"/>
+    </g>
+  </symbol>
+</svg>
 <div id="bar"></div>
 <div class="wrap">
 <aside class="side" id="side" aria-label="目次">
-  <div class="brand"><span class="mark"></span><div><b>視覚若手の会LENS</b><small>LENS×cvpaper.challenge アドベントカレンダー 12月1日</small></div></div>
+  <div class="brand"><span class="mk"><span class="mark"></span><svg class="hb" viewBox="0 0 60 44" aria-hidden="true"><use href="#holly"/></svg></span><div><b>視覚若手の会LENS</b><small>LENS×cvpaper.challenge アドベントカレンダー 12月1日</small></div></div>
   <div class="meter"><span>読了</span><i><span id="meterFill"></span></i><b id="pct">0%</b></div>
   <div class="navhead">目次</div>
   <nav id="toc"></nav>
@@ -176,9 +311,10 @@ main{padding-bottom:96px}
 <main>
 <div class="col">
 <header class="hero" id="top">
+  <div class="sky" aria-hidden="true"><div class="sleigh"><svg viewBox="0 0 240 64"><g fill="currentColor"><circle cx="6" cy="50" r="1.2" opacity=".35"/><circle cx="14" cy="46" r="1.5" opacity=".5"/><circle cx="22" cy="49" r="1.1" opacity=".45"/></g><path d="M74 38Q100 30 118 31Q144 22 170 22" fill="none" stroke="currentColor" stroke-width="1" opacity=".8"/><g transform="translate(30 18)"><g><path d="M3 39H44Q51 39 53 33M13 32V39M36 32V39" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="8" y="12" width="11" height="11" rx="1.5" fill="currentColor"/><path d="M13.5 12V23M8 17.5H19" stroke="#fff" stroke-width="1.4"/><path d="M11 12Q13.5 8.5 13.5 12Q13.5 8.5 16 12" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="30" cy="20" rx="8" ry="8.5" fill="currentColor"/><g class="arm"><path d="M36 17Q43 13 44 9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="44.2" cy="8.2" r="2" fill="currentColor"/></g><circle cx="32" cy="8" r="4.6" fill="currentColor"/><path d="M27.4 9.2Q27 15.5 32.2 16Q37.4 15.5 36.8 9.2Z" fill="currentColor"/><path d="M27.2 5.2Q31-2.5 37.4 3.2L40 6.5" fill="currentColor"/><circle cx="40.6" cy="7.4" r="1.9" fill="currentColor"/><path d="M5 23H46Q55 23 55 15L57.5 14.5Q59 31 44 31H10Q5 31 5 23Z" fill="currentColor"/><path d="M8 26.5H44" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></g></g><g transform="translate(104 12)"><g class="bob d2"><g class="lb" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M13 27L5 30M14.5 28L8 35"/></g><g class="lf" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M28 27L36 31M26.5 28L32 35.5"/></g><path d="M34.5 10L31 3.5M32.6 6.6L28.8 6M37.5 9.6L38.6 3M38.1 5.6L41.8 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/><g fill="currentColor"><ellipse cx="8.5" cy="21" rx="2.6" ry="2"/><ellipse cx="20" cy="24" rx="12.5" ry="6.6"/><path d="M26.5 21L32.6 12.2 37 14.4 31.5 24Z"/><ellipse cx="37.5" cy="13.4" rx="5.4" ry="3.7" transform="rotate(14 37.5 13.4)"/><ellipse cx="33.8" cy="10.2" rx="2.2" ry="1.1" transform="rotate(-30 33.8 10.2)"/></g></g></g><g transform="translate(156 2)"><g class="bob"><g class="lb" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M13 27L5 30M14.5 28L8 35"/></g><g class="lf" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M28 27L36 31M26.5 28L32 35.5"/></g><path d="M34.5 10L31 3.5M32.6 6.6L28.8 6M37.5 9.6L38.6 3M38.1 5.6L41.8 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/><g fill="currentColor"><ellipse cx="8.5" cy="21" rx="2.6" ry="2"/><ellipse cx="20" cy="24" rx="12.5" ry="6.6"/><path d="M26.5 21L32.6 12.2 37 14.4 31.5 24Z"/><ellipse cx="37.5" cy="13.4" rx="5.4" ry="3.7" transform="rotate(14 37.5 13.4)"/><ellipse cx="33.8" cy="10.2" rx="2.2" ry="1.1" transform="rotate(-30 33.8 10.2)"/></g></g></g></svg></div></div>
   <h1 class="title">視覚若手の会LENSの立ち上げ</h1>
   <div class="me">
-    <figure class="portrait"><img src="img/01.jpg" width="385" height="365" alt="小島瑞貴の写真"></figure>
+    <figure class="portrait"><svg class="holly" viewBox="0 0 60 44" aria-hidden="true"><use href="#holly"/></svg><img src="img/01.jpg" width="385" height="365" alt="小島瑞貴の写真"></figure>
     <p class="byline"><b>小島瑞貴</b><span>東京科学大学 博士1年</span></p>
   </div>
 </header>
@@ -189,10 +325,19 @@ main{padding-bottom:96px}
 <h2 class="h" id="intro"><button class="tg" type="button" aria-expanded="true" aria-label="自己紹介を開閉"></button><span>自己紹介</span></h2>
 <div class="bd"><div class="in">
 <p>東京科学大学の博士1年の小島瑞貴と言います．（恐らく）はじめまして！</p>
-<p>LENS×cvpaper.challengeのアドベントカレンダーの初日でやらかさないか心配しています．</p>
+<div class="has-link">
+<p>LENS×cvpaper.challengeのアドベントカレンダーの初日を任せていただきました！</p>
+<a class="lbn" href="https://adventar.org/calendars/13184" target="_blank" rel="noopener">
+  <span class="ill" aria-hidden="true"><svg viewBox="0 0 120 80"><use href="#ill-cal"/></svg></span>
+  <span class="tx"><small>アドベントカレンダー</small><b>LENS×cvpaper.challenge <wbr>アドベントカレンダー</b><em>adventar.org</em></span>
+  <span class="go" aria-hidden="true"></span>
+</a>
+</div>
 <p>現在，川上玲先生の研究室に所属しています．研究開始当時は，空間の光の流れと密度場をニューラルネットワークで表現する放射輝度場という対象を研究していましたが，最近3DGSとかVGGTの進展により下火になってしまっているのがとても悲しいです．最近は，映像生成とか，基盤モデル周りのレッドオーシャンめな研究ばかりをやっています．</p>
 <p>自分の趣味は，温泉を巡ったり，美味しいものを食べたり，と至って平凡なものです．</p>
-<p>最近，コンピュータービジョンの若手の会である視覚若手の会LENSを立ち上げました．アドベントカレンダーの12月1日とかいう大切な日をなんか担うことになりましたが，せっかくの機会なので色々と語っていきたいなあと思います．よろしくお願いします！</p>
+<p>最近，コンピュータービジョンの若手の会である視覚若手の会LENSを立ち上げました．</p>
+<p>LENSは，2026年の8月に立ち上げ，現在約600名の参加者がいるホットな団体です．</p>
+<p>運営側も，博士学生を中心に，10名ほどで構成されています．顧問としても，藤吉先生・牛久先生・片岡先生をお迎えしております．</p>
 </div></div>
 </section>
 
@@ -206,7 +351,7 @@ main{padding-bottom:96px}
 <h3 class="h" id="purpose"><button class="tg" type="button" aria-expanded="true" aria-label="目的を開閉"></button><span>目的</span></h3>
 <div class="bd"><div class="in">
 <p class="quote">「コンピュータービジョンおよび関連分野に携わる中高生から社会人までの若手が、所属や年齢を越えて繋がるコミュニティ。」</p>
-<p>をミッションとして掲げています．誰でも参加して議論できる優しいコミュニティを作りたかったというのが目的です．</p>
+<p>をミッションとして掲げています．<mark>誰でも参加して議論できる優しいコミュニティを作りたかった</mark>というのが目的です．</p>
 </div></div>
 </section>
 
@@ -215,21 +360,21 @@ main{padding-bottom:96px}
 <div class="bd"><div class="in">
 <h4 id="server">オンラインサーバの運営</h4>
 <figure class="pic" data-n="3"><img src="img/03.jpg" width="621" height="225" alt="オンラインサーバの画像" decoding="async"></figure>
-<p>視覚若手の会LENSでは，Discordを用意して交流できるようにしています．8月に立ち上げたばかりなのに，<mark>わずか3か月で590名</mark>まで参加者が一気に増えてくれて，出だしとしては非常に順調かなあと思っています．好きな論文を紹介できたり，雑談をしたり，仲間探しをできたり，困ったときに相談できたりする目的です．コンピュータービジョンの研究をする人たちが，喜怒哀楽を一緒に共有でき，助けあえるようなプラットフォームを提供できたらいいな，と切に願っています．</p>
+<p>視覚若手の会LENSでは，Discordを用意して交流できるようにしています．8月に立ち上げたばかりなのに，わずか3か月で590名まで参加者が一気に増えてくれて，非常に順調だなと思います．運営側も，博士学生を中心とする10名ほどの頼もしいメンバーに日々助けてもらっています．好きな論文を紹介できたり，雑談をしたり，仲間探しをできたり，困ったときに相談できたりする環境を作りたいという目的です．コンピュータービジョンの研究をする人たちが，喜怒哀楽を一緒に共有でき，助けあえるようなプラットフォームを提供できたらいいな，と切に願っています．また，将来的には，<mark>LENSを軸として，自然に共同研究が生まれる場にしたい</mark>ですね．非常に皆優秀なので，協力しあえば，世界的にも高い研究力を日本が持てるようになると確信しています．今の変化の多い時代には，いままでにない新しい枠組みが必要だと思います．</p>
 
 <h4 id="meetup">【初回企画】オンライン交流会</h4>
 <figure class="pic" data-n="4"><img src="img/04.jpg" width="1256" height="1016" alt="オンライン交流会の画像" decoding="async"></figure>
-<p>視覚若手の会LENSの初回イベントは，SB Intuitionsの鈴木哲平さんを招いて，オンライン交流会を開催しました．一番最初のイベントということで，参加してくれる人がいるか自分としては非常に不安はあったものの，いざ蓋を開けてみると，なんと<mark>約40名</mark>もの参加者が集まってくれました．運営側からも参加者側からも開催後には非常に好意的なフィードバックを多数言っていただけて，今後運営していく上での励みになりました．</p>
+<p>視覚若手の会LENSの初回イベントは，SB Intuitionsの鈴木哲平さんを招いて，オンライン交流会を開催しました．一番最初のイベントということで，参加してくれる人がいるか自分としては非常に不安はあったものの，いざ蓋を開けてみると，なんと約40名もの参加者が集まってくれました．運営側からも参加者側からも開催後には非常に好意的なフィードバックを多数言っていただけて，今後運営していく上での励みになりました．</p>
 
 <h4 id="study">週イチLENS勉強会</h4>
 <figure class="pic" data-n="5"><img src="img/05.jpg" width="1356" height="633" alt="週イチLENS勉強会の画像" decoding="async"></figure>
 <p>週一回，視覚若手の会LENSでは，30分ほどの勉強会を開催しています．</p>
-<p>開催の経緯としては，Discordサーバーだけでは，LENSの継続が少し不安な部分があったという理由もあったりします．週一で企画を行えれば，イベントが定期的に開催されることになり，LENSの参加者の心に当団体がきっと残ってくれるのではないか，という意図です．結果としてはこれも大成功だったかなと思います．これを維持するために，毎週，運営が一人，担当として割り当てられることになり，発表者を確保してくださっているので，運営の方々への感謝は忘れてはいけないなと思っています．また，毎回の勉強会の内容も非常に面白く，自分も参加者の一人として勉強をさせてもらっています．特に記憶に残っているのは，当時Xでバズっていた，Weight-Space ProgrammingのMITの主著の院生の方を運営メンバーである井出君が勉強会に招待してくれました．驚くことに，これの勉強会だけで参加者が<mark>100名以上</mark>も増えてくれました．バズりの力はすごいですね．</p>
+<p>開催の経緯としては，Discordサーバーだけでは，LENSの継続が少し不安な部分があったという理由もあったりします．週一で企画を行えれば，イベントが定期的に開催されることになり，<mark>LENSの参加者の心に当団体がきっと残ってくれるのではないか</mark>，という意図です．結果としてはこれも大成功だったかなと思います．これを維持するために，毎週，運営が一人，担当として割り当てられることになり，発表者を確保してくださっているので，運営の方々への感謝は忘れてはいけないなと思っています．また，毎回の勉強会の内容も非常に面白く，自分も参加者の一人として勉強をさせてもらっています．特に記憶に残っているのは，当時Xでバズっていた，Weight-Space ProgrammingのMITの主著の院生の方を運営メンバーである井手君が勉強会に招待してくれました．驚くことに，これの勉強会だけで参加者が100名以上も増えてくれました．バズりの力はすごいですね．また，運営側に世界的にホットな研究者との接点があるのが手前味噌ながらすごいな，と非常に感心させられました．</p>
 
 <h4 id="cvmap">全国CVマップ</h4>
 <figure class="pic" data-n="6"><img src="img/06.jpg" width="855" height="799" alt="全国CVマップの画像" decoding="async"></figure>
 <p>全国CVマップは，運営に参加してくれている九州大学の竹崎さん発案の企画です．11月が初回で，第一回は東大の山崎先生にお願いをしました（山崎先生，快諾してくださり大変ありがとうございます）．頂いた情報などは，Youtubeなどを通して一般に還元していく予定です．</p>
-<p>この企画の目的としては，研究室に配属されていない学部生や，大学院で研究室を変更しようとしている大学院生，コンピュータビジョンを研究しようとしている他分野の学生にとって，有益な情報を提供することです．特に，意識していることとして，インターネットに転がっている一般的な情報ではなく，先生の人柄だったり，研究への熱意だったり，その先生ならではの人柄や魅力が見える情報を発信していきたいなと願っています！</p>
+<p>この企画の目的としては，研究室に配属されていない学部生や，大学院で研究室を変更しようとしている大学院生，コンピュータビジョンを研究しようとしている他分野の学生にとって，有益な情報を提供することです．特に，意識していることとして，インターネットに転がっている一般的な情報ではなく，先生の人柄だったり，研究への熱意だったり，<mark>その先生ならではの人柄や魅力が見える情報を発信していきたい</mark>なと願っています！</p>
 </div></div>
 </section>
 </div></div>
@@ -245,7 +390,9 @@ main{padding-bottom:96px}
 <h3 class="h" id="situation"><button class="tg" type="button" aria-expanded="true" aria-label="当時の自分の状況を開閉"></button><span>当時の自分の状況</span></h3>
 <div class="bd"><div class="in">
 <figure class="pic" data-n="7"><img src="img/07.jpg" width="1600" height="643" alt="当時の自分の状況の画像" decoding="async"></figure>
-<p>まずは当時の自分について，お話させて下さい．科学大の川上研(Open-vision lab)は，本当にできたてほやほやの研究室です．自分が2代目で，当時は博士学生はいませんでした．そのため研究という意味では，正直かなり大変な部分がありました．まずは，condaを入れることができずに2週間詰まりました，論文はある程度読めましたが，コードがエラーを吐いて動かずに1か月研究が止まりました．国際会議に初めて出した論文は当然のようにrejectを食らいました．当時は誰に相談したらいいか全くわからなかったです．同時に，これまではいつも誰かが助けてサポートしてくれていたのだなあと気づきました．なので，視覚若手の会LENSでは，いわゆるビッグラボの学生だけではなく，地方大学の唯一の博士学生，みたいな<mark>当時の自分のように孤独感を感じる学生にとって有益な場を構築したい！</mark>という思想が根底にあります．</p>
+<p>まずは当時の自分について，お話しさせて下さい．科学大の川上研(Open-vision lab)は，本当にできたてほやほやの研究室です．自分が2代目で，当時は博士学生はいませんでした．そのため研究という意味では，正直かなり大変な部分がありました．まずは，condaを入れることができずに2週間詰まりました，論文はある程度読めましたが，コードがエラーを吐いて動かずに1か月研究が止まりました．国際会議に初めて出した論文は当然のようにrejectを食らいました．</p>
+<p>（上記は，研究の最初期の話です．川上先生には，お忙しいのに，週に2回も個人ミーティングをしていただき，そこからB4のうちに国際会議採択まで繋げてもらいました．本当に感謝しています．）</p>
+<p>とはいえ，当時は誰に相談したらいいか全くわからなかったです．同時に，これまではいつも誰かが助けてサポートしてくれていたのだなあと気づきました．なので，視覚若手の会LENSでは，いわゆるビッグラボの学生だけではなく，地方大学の唯一の博士学生，みたいな<mark>当時の自分のように孤独感を感じる学生にとって有益な場を構築したい！</mark>という思想が根底にあります．</p>
 </div></div>
 </section>
 
@@ -253,7 +400,7 @@ main{padding-bottom:96px}
 <h3 class="h" id="barq"><button class="tg" type="button" aria-expanded="true" aria-label="学術バーQという場を開閉"></button><span>学術バーQという場</span></h3>
 <div class="bd"><div class="in">
 <figure class="pic narrow" data-n="8"><img src="img/08.jpg" width="719" height="777" alt="学術バーQの画像" decoding="async"></figure>
-<p>周りに博士課程に進学する人が本当に誰もおらず，あまりにも孤独すぎて運営に参加したのが学術バーQです．軽く説明すると，院生が交流できる営業日だったり，また月に20日程度色々な分野の研究者を呼んで講演（イベント）をしたりしています．我々の分野だと，博士課程に進学する人は比較的多めかなあと思いますが，人文系だと全くその通りではありません．キャリアの不安などを背負って，人生をかけて博士進学をすることになります．学術バーQは，そのような院生に対して，物理的に対面で会える場を提供できる唯一無二の貴重な環境だと自分は考えています．自分は，その思想に感銘を受けて，（行ったこともないのに）スタッフとして応募して，なんか採用されました．そして，出勤当日に店舗の鍵をうっかり持ち帰ってしまいその次の日は最初営業できませんでした．視覚若手の会LENSにおいても，イベント企画にこの経験が生きているなと思います．また，単純に他の分野の人の話を聞くのは楽しいです．そして，視覚若手の会の設立に対して深くつながってきます．</p>
+<p>周りに博士課程に進学する人が本当に誰もおらず，あまりにも孤独すぎて運営に参加したのが学術バーQです．軽く説明すると，院生が交流できる営業日だったり，また月に20日程度色々な分野の研究者を呼んで講演（イベント）をしたりしています．我々の分野だと，博士課程に進学する人は比較的多めかなあと思いますが，人文系だと全くその通りではありません．キャリアの不安などを背負って，人生をかけて博士進学をすることになります．学術バーQは，そのような院生に対して，<mark>物理的に対面で会える場を提供できる唯一無二の貴重な環境</mark>だと自分は考えています．自分は，その思想に感銘を受けて，（行ったこともないのに）スタッフとして応募して，なんか採用されました．そして，出勤当日に店舗の鍵をうっかり持ち帰ってしまいその次の日は最初営業できませんでした．視覚若手の会LENSにおいても，イベント企画にこの経験が生きているなと思います．また，単純に他の分野の人の話を聞くのは楽しいです．そして，視覚若手の会の設立に対して深くつながってきます．</p>
 <figure class="pic" data-n="9"><img src="img/09.jpg" width="1181" height="929" alt="学術バーQでの様子の画像" decoding="async"></figure>
 </div></div>
 </section>
@@ -261,7 +408,14 @@ main{padding-bottom:96px}
 <section class="s2">
 <h3 class="h" id="trigger"><button class="tg" type="button" aria-expanded="true" aria-label="LENS設立のきっかけの話を開閉"></button><span>LENS設立のきっかけの話</span></h3>
 <div class="bd"><div class="in">
-<p>いつだか少し忘れましたが，ASPIREの枠組みでオックスフォード大学でワークショップが開催されました．面白そうだったのでそれに参加させてもらいました．下図は（片岡さんが目を閉じていてとても申し訳ないですが）当時の写真です．ワークショップでは，Oxford VGGの学生から最先端の研究内容を聞けましたし，飲み会でも彼らから色々な話を教えてもらえて楽しかったです．あんなにすごい論文を出しまくる彼らもきちんと人間なんだと安心しました．それとは別に，一週間ほどのイギリスの滞在なので，せっかくなので科学大メンバーの研究について片岡さんに紹介しよう，という話がありました．その中で，片岡さんから，LENS設立のきっかけとなる<mark>「cvpaper.challengeに変わるようなコミュニティが必要だ」</mark>という話がありました．自分自身，前述のように，院生同士が繋がれる場を心の底から望んでいたため，「是非あったらいいですね！！」と激しく賛同した記憶があります．ですが，まさか，自分が立ち上げる未来が訪れることになるとは想像もしていませんでした．また，恐らく片岡さんが話していたものより緩いコミュニティになってしまいましたかね…?</p>
+<div class="has-link">
+<p>2026年の4月ごろに，ASPIREの枠組みでオックスフォード大学でワークショップが開催されました．面白そうだったのでそれに参加させてもらいました．下図は（片岡さんが目を閉じていてとても申し訳ないですが）当時の写真です．ワークショップでは，Oxford VGGの学生から最先端の研究内容を聞けましたし，飲み会でも彼らから色々な話を教えてもらえて楽しかったです．あんなにすごい論文を出しまくる彼らもきちんと人間なんだと安心しました．それとは別に，一週間ほどのイギリスの滞在なので，せっかくなので科学大メンバーの研究について片岡さんに紹介しよう，という話がありました．その中で，片岡さんから，LENS設立のきっかけとなる<mark>「cvpaper.challengeに変わるようなコミュニティが必要だ」</mark>という話がありました．自分自身，前述のように，院生同士が繋がれる場を心の底から望んでいたため，「是非あったらいいですね！！」と激しく賛同した記憶があります．ですが，まさか，自分が立ち上げる未来が訪れることになるとは想像もしていませんでした．また，恐らく片岡さんが話していたものより緩いコミュニティになってしまいましたかね…?</p>
+<a class="lbn" href="https://aspire-oxfordcv-workshop-2026apr.limitlab.xyz/" target="_blank" rel="noopener">
+  <span class="ill" aria-hidden="true"><svg viewBox="0 0 120 80"><use href="#ill-spire"/></svg></span>
+  <span class="tx"><small>ワークショップ（2026年4月）</small><b>ASPIRE Computer Vision Workshop at Oxford VGG</b><em>limitlab.xyz</em></span>
+  <span class="go" aria-hidden="true"></span>
+</a>
+</div>
 <figure class="pic" data-n="10"><img src="img/10.jpg" width="1081" height="1109" alt="オックスフォードでのワークショップの写真" decoding="async"></figure>
 </div></div>
 </section>
@@ -274,15 +428,15 @@ main{padding-bottom:96px}
 <figure class="pic" data-n="11"><img src="img/11.jpg" width="339" height="337" alt="竹崎さんの写真" decoding="async"></figure>
 <figure class="pic" data-n="12"><img src="img/12.jpg" width="341" height="344" alt="坂井さんの写真" decoding="async"></figure>
 </div>
-<p>さてさて，LENS立ち上げの話に戻ると，そのミーティングの中で，若手の会を作りたいよね！という話が再び（というか何回も)話題に挙がることになりました．片岡さんだったり，他のメンバーも立ち上げに協力してくれるとの心強いお言葉があったので，せっかくならやってみよう！と一念発起することにしました．そこからは，片っ端から運営に関わってくれそうな人に声をかけて，ホームページを作成し，ディスコードサーバーと関連チャンネルを作成していきました．MIRUまでは1か月ほどしかなかったので正直間に合わせるのは諦めていたのですが，なんか間に合いました．人に頼るのが非常に苦手なので，立ち上げまではほとんど一人でこのあたりはやることになりました．当時は，学術バーQでのモバイルオーダーアプリの作成が佳境を迎えていたり，（9月卒業なので）8月の修論発表も控えていたりと，さすがに過労死するのではないかと思いました．おそらくこんなに緩いコミュニティになることは誰も想定していなかったのかもしれませんが，まあ設立したということでまあ多めに見てほしいですね．</p>
+<p>さてさて，LENS立ち上げの話に戻ると，そのミーティングの中で，若手の会を作りたいよね！という話が再び（というか何回も)話題に挙がることになりました．片岡さんだったり，他のメンバーも立ち上げに協力してくれるとの心強いお言葉があったので，<mark>せっかくならやってみよう！と一念発起することにしました</mark>．そこからは，片っ端から運営に関わってくれそうな人に声をかけて，ホームページを作成し，ディスコードサーバーと関連チャンネルを作成していきました．MIRUまでは1か月ほどしかなかったので正直間に合わせるのは諦めていたのですが，なんか間に合いました．人に頼るのが非常に苦手なので，立ち上げまではほとんど一人でこのあたりはやることになりました．当時は，学術バーQでのモバイルオーダーアプリの作成が佳境を迎えていたり，（9月卒業なので）8月の修論発表も控えていたりと，さすがに過労死するのではないかと思いました．おそらくこんなに緩いコミュニティになることは誰も想定していなかったのかもしれませんが，まあ設立したということでまあ多めに見てほしいですね．</p>
 </div></div>
 </section>
 
 <section class="s2">
 <h3 class="h" id="miru"><button class="tg" type="button" aria-expanded="true" aria-label="MIRU2026でのLENSの立ち上げとその直後を開閉"></button><span>MIRU2026でのLENSの立ち上げとその直後</span></h3>
 <div class="bd"><div class="in">
-<p>本当に色々な人の協力を受けて，なんとかMIRUの初日(8月3日)にLENSの立ち上げを間に合わせることができました．実は前日までホームページが作り終えられず，ほぼ徹夜で完成させることになりました（当時はopus5.5はなかったのです）．また，初日は科学大の修論発表日と被ってしまったので，MIRUのslackチャンネルで，竹崎さんに盛り上げをお願いしました．LENSのDisord内で使われている「わいわい」スタンプはこのタイミングで生まれました．MIRU会場に向かう長崎駅からのバスの中で，動向をチェックしていました．MIRU会場に着くころには，口コミでだいぶ広まってくれていて，到着時には周りの方から話しかけていただくことも多かったです．</p>
-<p>また，突然のお願いにも関わらず，MIRU2026の口頭発表会場にて学会告知と同じ枠として告知をさせてもらえることになりました（当時の写真で，竹崎さんが紹介してくれています）．そのおかげで，その日だけでも参加者数は急激に増え，<mark>Discordの参加者数が100名を超えました</mark>．若手の会を応援したい，という先生方の協力のおかげも当然にあります．ただ，今振り返ると，よく実現できたなあと驚きがあります．実は，最初に告知したいとお願いした時は断られてしまっていました．ですが，各方面から要望の声がプログラム委員長に押し寄せていたようで，一転してOKをもらうことができました．粘り勝ちというやつでしょうか．本当の本当に特別枠ですね．</p>
+<p>本当に色々な人の協力を受けて，なんとか<mark>MIRUの初日(8月3日)にLENSの立ち上げを間に合わせることができました</mark>．実は前日までホームページが作り終えられず，ほぼ徹夜で完成させることになりました（当時はopus5.5はなかったのです）．また，初日は科学大の修論発表日と被ってしまったので，MIRUのslackチャンネルで，竹崎さんに盛り上げをお願いしました．LENSのDisord内で使われている「わいわい」スタンプはこのタイミングで生まれました．MIRU会場に向かう長崎駅からのバスの中で，動向をチェックしていました．MIRU会場に着くころには，口コミでだいぶ広まってくれていて，到着時には周りの方から話しかけていただくことも多かったです．</p>
+<p>また，突然のお願いにも関わらず，MIRU2026の口頭発表会場にて学会告知と同じ枠として告知をさせてもらえることになりました（当時の写真で，竹崎さんが紹介してくれています）．そのおかげで，その日だけでも参加者数は急激に増え，Discordの参加者数が100名を超えました．若手の会を応援したい，という先生方の協力のおかげも当然にあります．ただ，今振り返ると，よく実現できたなあと驚きがあります．実は，最初に告知したいとお願いした時は断られてしまっていました．ですが，各方面から要望の声がプログラム委員長に押し寄せていたようで，一転してOKをもらうことができました．粘り勝ちというやつでしょうか．本当の本当に特別枠ですね．</p>
 <figure class="pic" data-n="13"><img src="img/13.jpg" width="954" height="755" alt="MIRU2026の口頭発表会場での告知の写真" decoding="async"></figure>
 </div></div>
 </section>
@@ -305,21 +459,21 @@ main{padding-bottom:96px}
 <section class="s2">
 <h3 class="h" id="phd"><button class="tg" type="button" aria-expanded="true" aria-label="博士学生同士の繋がりの強化を開閉"></button><span>博士学生同士の繋がりの強化</span></h3>
 <div class="bd"><div class="in">
-<p>いざ他の大学の博士学生と一緒に研究すると，皆本当に本当に優秀だなあと感銘を受けることが多いです．一方で，所属機関の違う博士学生同士で連携して，共同研究するのは日本ではまだ一般的ではないように思います．せっかく優秀な博士学生が多いので，指導教員の先生方の承認の必要は大前提ではありますが，もっと気軽に共同研究できるような基盤としての役割をLENSが担っていけたらいいなあと思っています．きっと良い研究がぽこぽこ湧き上がってくるはずです．</p>
+<p>いざ他の大学の博士学生と一緒に研究すると，皆本当に本当に優秀だなあと感銘を受けることが多いです．一方で，所属機関の違う博士学生同士で連携して，共同研究するのは日本ではまだ一般的ではないように思います．せっかく優秀な博士学生が多いので，指導教員の先生方の承認の必要は大前提ではありますが，<mark>もっと気軽に共同研究できるような基盤としての役割をLENSが担っていけたらいいなあ</mark>と思っています．きっと良い研究がぽこぽこ湧き上がってくるはずです．</p>
 </div></div>
 </section>
 
 <section class="s2">
 <h3 class="h" id="interdisc"><button class="tg" type="button" aria-expanded="true" aria-label="異分野融合の促進を開閉"></button><span>異分野融合の促進</span></h3>
 <div class="bd"><div class="in">
-<p>LENSでは，12月に，人文系を含む他分野の院生との対面の交流会を企画しています．若手の会がこのような異分野融合の役割を担うことで，様々な分野の研究者との接点が生まれ，将来的に分野横断的な研究に繋がるのではないかと期待しています．異分野の若手の会とも今後は積極的にコンタクトを取っていきたいなと考えています．数十年後先を見据えて企画です，そのころまでLENSが継続してくれていたら嬉しい限りですね！．視覚若手の会と団体を持っておくと，一分野を代表して企画ができるのが素晴らしい点ですね．ぜひ積極的にやっていきたい．</p>
+<p>LENSでは，12月に，<mark>人文系を含む他分野の院生との対面の交流会を企画しています</mark>．若手の会がこのような異分野融合の役割を担うことで，様々な分野の研究者との接点が生まれ，将来的に分野横断的な研究に繋がるのではないかと期待しています．異分野の若手の会とも今後は積極的にコンタクトを取っていきたいなと考えています．数十年後先を見据えて企画です，そのころまでLENSが継続してくれていたら嬉しい限りですね！．視覚若手の会と団体を持っておくと，一分野を代表して企画ができるのが素晴らしい点ですね．ぜひ積極的にやっていきたい．</p>
 </div></div>
 </section>
 
 <section class="s2">
 <h3 class="h" id="intl"><button class="tg" type="button" aria-expanded="true" aria-label="国際連携を開閉"></button><span>国際連携</span></h3>
 <div class="bd"><div class="in">
-<p>国際連携もLENSでは積極的に推進していきたいです．現在は，国際会議に投稿して採択されないと，海外の研究者との接点が生まれにくい現状があります（＆せっかく国際会議に参加しても，日本人同士で固まってしまうことも多いようです）．例えば，日本で開催される国際会議に併設して交流イベントを開催することで，研究を始めたての学部生や修士学生にも，海外の研究者との交流できるきっかけなどがあると良いのかなと思います．本当にまだ何も考えていませんが，もっとしっかり詳細は考えないといけないですね．オンラインならある程度，国境を越えたコミュニティづくりもできるのかもしれませんね．</p>
+<p>国際連携もLENSでは積極的に推進していきたいです．現在は，国際会議に投稿して採択されないと，海外の研究者との接点が生まれにくい現状があります（＆せっかく国際会議に参加しても，日本人同士で固まってしまうことも多いようです）．例えば，<mark>日本で開催される国際会議に併設して交流イベントを開催する</mark>ことで，研究を始めたての学部生や修士学生にも，海外の研究者との交流できるきっかけなどがあると良いのかなと思います．本当にまだ何も考えていませんが，もっとしっかり詳細は考えないといけないですね．オンラインならある程度，国境を越えたコミュニティづくりもできるのかもしれませんね．</p>
 </div></div>
 </section>
 </div></div>
@@ -328,14 +482,27 @@ main{padding-bottom:96px}
 <section class="s1 k5">
 <h2 class="h" id="summary"><button class="tg" type="button" aria-expanded="true" aria-label="まとめを開閉"></button><span>まとめ</span></h2>
 <div class="bd"><div class="in">
-<p>長くなってしまいましたが，視覚若手の会LENSについて，設立のきっかけだったり，今後についてを語ってみました．ここまで読んでくれた方，本当に感謝しております！！この記事を読む中で，少しでもLENSに親近感を感じてくれたり，応援したいな，と思ってくれる部分があったら嬉しい限りです．一緒にコンピュータビジョンの盛り上げができたらいいなと願っています！では，またどこかのタイミングで！学会などで見かけたら是非声をかけてくださいね．お待ちしています．</p>
+<p>長くなってしまいましたが，視覚若手の会LENSについて，設立のきっかけだったり，今後についてを語ってみました．ここまで読んでくれた方，本当に感謝しております！！この記事を読む中で，少しでもLENSに親近感を感じてくれたり，応援したいな，と思ってくれる部分があったら嬉しい限りです．<mark>一緒にコンピュータビジョンの盛り上げができたらいいな</mark>と願っています！では，またどこかのタイミングで！学会などで見かけたら是非声をかけてくださいね．お待ちしています．</p>
+<p class="cta-lead">LENSへの参加はこちらから☟</p>
+<a class="lbn cta" href="https://discord.gg/XHkXkeV3Hg" target="_blank" rel="noopener">
+  <span class="ill" aria-hidden="true"><svg viewBox="0 0 120 80"><use href="#ill-lens"/></svg></span>
+  <span class="tx"><small>参加はこちらから</small><b>視覚若手の会LENSの<wbr>Discordサーバー</b><em>discord.gg</em></span>
+  <span class="go" aria-hidden="true"></span>
+</a>
+<p class="cta-lead">LENSへのお問い合わせ・提携・講演依頼などはこちらから☟</p>
+<a class="lbn cta" href="mailto:lens.jimukyoku@gmail.com">
+  <span class="ill" aria-hidden="true"><svg viewBox="0 0 120 80"><use href="#ill-mail"/></svg></span>
+  <span class="tx"><small>お問い合わせ・提携・講演依頼</small><b>lens.jimukyoku@<wbr>gmail.com</b><em>メールで連絡する</em></span>
+  <span class="go" aria-hidden="true"></span>
+</a>
 </div></div>
 </section>
 
 </article>
 
 <footer class="foot">
-  <span>視覚若手の会LENS ／ 小島瑞貴</span>
+  <div class="foot-deer" aria-hidden="true"><svg viewBox="0 0 50 40"><g class="bob"><g class="lb" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M13 27L5 30M14.5 28L8 35"/></g><g class="lf" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M28 27L36 31M26.5 28L32 35.5"/></g><path d="M34.5 10L31 3.5M32.6 6.6L28.8 6M37.5 9.6L38.6 3M38.1 5.6L41.8 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/><g fill="currentColor"><ellipse cx="8.5" cy="21" rx="2.6" ry="2"/><ellipse cx="20" cy="24" rx="12.5" ry="6.6"/><path d="M26.5 21L32.6 12.2 37 14.4 31.5 24Z"/><ellipse cx="37.5" cy="13.4" rx="5.4" ry="3.7" transform="rotate(14 37.5 13.4)"/><ellipse cx="33.8" cy="10.2" rx="2.2" ry="1.1" transform="rotate(-30 33.8 10.2)"/></g></g></svg></div>
+  <span class="fl"><span>視覚若手の会LENS ／ 小島瑞貴</span><span class="xm"><svg viewBox="0 0 20 24" aria-hidden="true"><polygon points="10.0,0.0 10.8,2.1 13.0,2.2 11.3,3.6 11.9,5.8 10.0,4.6 8.1,5.8 8.7,3.6 7.0,2.2 9.2,2.1" fill="#cf8a06"/><path d="M10 5.5L15 12H12.5L17 18.5H3L7.5 12H5Z" fill="#2e7d5b"/><rect x="8.6" y="18.5" width="2.8" height="4" rx=".6" fill="#8a6a4a"/><circle cx="8" cy="14.6" r="1.1" fill="#e2553d"/><circle cx="12.6" cy="16.2" r="1.1" fill="#3554d1"/><circle cx="10.4" cy="9.6" r="1" fill="#cf8a06"/></svg>Merry Christmas</span></span>
   <button id="topBtn2" type="button">ページの先頭へ</button>
 </footer>
 </div>
@@ -360,6 +527,20 @@ const allBtn=document.getElementById('allBtn');
 const lb=document.getElementById('lb');
 const lbImg=lb.querySelector('img');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* hero snow: a handful of pale flakes, scattered still when motion is reduced */
+const hero=document.querySelector('.hero');
+const snow=document.createElement('div');
+snow.className='snow';snow.setAttribute('aria-hidden','true');
+for(let i=0,n=innerWidth<600?10:16;i<n;i++){
+  const f=document.createElement('i'),sz=(2.5+Math.random()*3.5).toFixed(1);
+  f.style.cssText='left:'+(Math.random()*100).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;--o:'+(.45+Math.random()*.5).toFixed(2)+';--x:'+Math.round(Math.random()*60-30)+'px;--t:'+(11+Math.random()*10).toFixed(1)+'s;--d:'+(-Math.random()*20).toFixed(1)+'s';
+  if(reduce)f.style.top=(Math.random()*80).toFixed(1)+'%';
+  snow.append(f);
+}
+hero.append(snow);
+const snowH=()=>snow.style.setProperty('--h',(snow.clientHeight+24)+'px');
+snowH();addEventListener('resize',snowH);
 const tops=[...art.querySelectorAll('section.s1')];
 const heads=[...art.querySelectorAll('h2[id],h3[id],h4[id]')];
 const links=new Map();
